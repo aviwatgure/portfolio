@@ -2,6 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Award, ExternalLink, Download, BookOpen, Rocket, Users, Target, Zap, ShieldCheck } from 'lucide-react';
 
+const LINKEDIN_CERTS_URL = "https://www.linkedin.com/in/avinashwatgure/details/certifications/";
+
 const certifications = [
     {
         id: "01",
@@ -10,7 +12,7 @@ const certifications = [
         description: "Comprehensive data analytics certification covering data cleaning, analysis, and visualization using Google tools and methodologies.",
         tags: ["Data Analysis", "Google Analytics", "SQL", "R Programming", "Data Visualization"],
         icon: <Award className="w-6 h-6 text-primary" />,
-        link: "https://www.linkedin.com/in/avinashwatgure/", // Corrected link
+        link: LINKEDIN_CERTS_URL,
         color: "from-blue-500/20"
     },
     {
@@ -20,7 +22,7 @@ const certifications = [
         description: "Professional certification in data science covering machine learning, Python programming, and statistical analysis.",
         tags: ["Python", "Machine Learning", "Statistics", "Data Science", "Jupyter"],
         icon: <Award className="w-6 h-6 text-secondary" />,
-        link: "#",
+        link: LINKEDIN_CERTS_URL,
         color: "from-primary/20"
     },
     {
@@ -30,7 +32,7 @@ const certifications = [
         description: "Foundational course in AI covering machine learning, neural networks, and various artificial intelligence applications.",
         tags: ["Artificial Intelligence", "Machine Learning", "Neural Networks", "AI Applications"],
         icon: <Award className="w-6 h-6 text-[#00F5FF]" />,
-        link: "#",
+        link: LINKEDIN_CERTS_URL,
         color: "from-[#00F5FF]/20"
     },
     {
@@ -40,7 +42,7 @@ const certifications = [
         description: "Specialized certification in Large Language Models and Google Cloud AI services for advanced AI applications.",
         tags: ["Large Language Models", "Google Cloud", "AI/ML", "Cloud Computing", "NLP"],
         icon: <Award className="w-6 h-6 text-white" />,
-        link: "#",
+        link: LINKEDIN_CERTS_URL,
         color: "from-white/10"
     },
     {
@@ -50,7 +52,7 @@ const certifications = [
         description: "Practical data analysis certification through Deloitte's job simulation program, focusing on real-world business scenarios.",
         tags: ["Business Analytics", "Data Analysis", "Problem Solving", "Stakeholder Communication"],
         icon: <Award className="w-6 h-6 text-primary" />,
-        link: "#",
+        link: LINKEDIN_CERTS_URL,
         color: "from-primary/20"
     },
     {
@@ -60,7 +62,7 @@ const certifications = [
         description: "Professional internship certification from Accenture, demonstrating practical experience in consulting and data analysis.",
         tags: ["Consulting", "Project Management", "Client Communication", "Data Analysis"],
         icon: <Award className="w-6 h-6 text-secondary" />,
-        link: "https://www.linkedin.com/in/avinashwatgure/", // Corrected link
+        link: LINKEDIN_CERTS_URL,
         color: "from-secondary/20"
     }
 ];
@@ -140,25 +142,16 @@ const Certifications = () => {
                                     ))}
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-4 mt-auto">
-                                    <motion.button 
-                                        whileHover={{ scale: 1.05 }}
-                                        whileTap={{ scale: 0.95 }}
-                                        className="flex items-center justify-center gap-2 py-3 rounded-xl bg-primary text-black font-bold text-sm"
-                                    >
-                                        <Download className="w-4 h-4" /> Download
-                                    </motion.button>
-                                    <motion.a 
-                                        href={cert.link}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        whileHover={{ scale: 1.05 }}
-                                        whileTap={{ scale: 0.95 }}
-                                        className="flex items-center justify-center gap-2 py-3 rounded-xl bg-white/10 text-white font-bold text-sm border border-white/20 hover:bg-white/20"
-                                    >
-                                        <ExternalLink className="w-4 h-4" /> View Live
-                                    </motion.a>
-                                </div>
+                                <motion.a
+                                    href={cert.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    whileHover={{ scale: 1.03, boxShadow: "0 0 20px rgba(0, 245, 255, 0.2)" }}
+                                    whileTap={{ scale: 0.97 }}
+                                    className="mt-auto flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-primary text-black font-bold text-sm hover:bg-white transition-colors"
+                                >
+                                    <ExternalLink className="w-4 h-4" /> View Certificate on LinkedIn
+                                </motion.a>
                             </div>
                         </motion.div>
                     ))}

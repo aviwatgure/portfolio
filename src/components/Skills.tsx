@@ -14,7 +14,7 @@ const Skills = () => {
         {
             title: "Visualization & BI",
             icon: <LayoutTemplate className="w-6 h-6 text-secondary" />,
-            skills: ["Power BI", "Tableau", "Excel", "Data Storytelling", "Dashboard Design"],
+            skills: ["Power BI", "Tableau", "Excel", "Data Storytelling", "Dashboard Design", "Power Apps", "Power Automate", "Power Pages", "Copilot Studio"],
             gradient: "from-secondary/20 via-secondary/5 to-transparent",
             borderColor: "border-secondary/30"
         },
@@ -24,6 +24,13 @@ const Skills = () => {
             skills: ["Advanced SQL", "Google Cloud", "ETL Pipelines", "Git/GitHub", "Big Data", "Data Wrangling"],
             gradient: "from-[#00E5FF]/20 via-[#00E5FF]/5 to-transparent",
             borderColor: "border-[#00E5FF]/30"
+        },
+        {
+            title: "AI Automation",
+            icon: <Code className="w-6 h-6 text-primary" />,
+            skills: ["MCP", "Claude AI", "VS Code", "AI Workflows", "Prompt Engineering", "Agentic AI"],
+            gradient: "from-primary/20 via-primary/5 to-transparent",
+            borderColor: "border-primary/30"
         },
         {
             title: "Strategic Mindset",

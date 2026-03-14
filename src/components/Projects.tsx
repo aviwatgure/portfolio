@@ -11,7 +11,9 @@ const projects = [
         tech: ["Python", "Streamlit", "Pandas", "Plotly"],
         outcome: "Automated manual data cleaning and profiling tasks by 90%.",
         image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=2070",
-        color: "from-primary/20"
+        color: "from-primary/20",
+        demoLink: "https://github.com/aviwatgure",
+        repoLink: "https://github.com/aviwatgure"
     },
     {
         id: 2,
@@ -20,7 +22,9 @@ const projects = [
         tech: ["LangChain", "RAG", "OpenAI", "Python"],
         outcome: "Created a scalable digital support persona for empathetic conversation.",
         image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=2070",
-        color: "from-secondary/20"
+        color: "from-secondary/20",
+        demoLink: "https://github.com/aviwatgure",
+        repoLink: "https://github.com/aviwatgure"
     },
     {
         id: 3,
@@ -29,7 +33,9 @@ const projects = [
         tech: ["Python", "Machine Learning", "Scikit-Learn"],
         outcome: "Precise landing forecasting using historical data patterns.",
         image: "https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&q=80&w=2070",
-        color: "from-blue-500/20"
+        color: "from-blue-500/20",
+        demoLink: "https://github.com/aviwatgure",
+        repoLink: "https://github.com/aviwatgure"
     },
     {
         id: 4,
@@ -38,7 +44,9 @@ const projects = [
         tech: ["Python", "Pandas", "Matplotlib", "Seaborn"],
         outcome: "Identified key drivers for cancellations and improved revenue forecasting.",
         image: hotelBookingImg,
-        color: "from-primary/20"
+        color: "from-primary/20",
+        demoLink: "https://github.com/aviwatgure",
+        repoLink: "https://github.com/aviwatgure"
     },
     {
         id: 5,
@@ -47,7 +55,9 @@ const projects = [
         tech: ["Power BI", "SQL", "Data Modeling"],
         outcome: "Automated risk assessment visualization for financial decision making.",
         image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=2070",
-        color: "from-secondary/20"
+        color: "from-secondary/20",
+        demoLink: "https://github.com/aviwatgure",
+        repoLink: "https://github.com/aviwatgure"
     },
     {
         id: 6,
@@ -56,7 +66,9 @@ const projects = [
         tech: ["Power BI", "Excel", "Data Wrangling"],
         outcome: "Sales trend identification and inventory optimization.",
         image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=2015",
-        color: "from-green-500/20"
+        color: "from-green-500/20",
+        demoLink: "https://github.com/aviwatgure",
+        repoLink: "https://github.com/aviwatgure"
     }
 ];
 
@@ -108,6 +120,28 @@ const Projects = () => {
                         );
                     })}
                 </div>
+
+                {/* Final CTA - View All Projects */}
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="mt-32 flex flex-col items-center gap-6 text-center"
+                >
+                    <p className="text-gray-400 text-lg font-light">Want to see more? Explore all my projects on GitHub.</p>
+                    <motion.a
+                        href="https://github.com/aviwatgure"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        whileHover={{ scale: 1.05, boxShadow: "0 0 40px rgba(0, 245, 255, 0.2)" }}
+                        whileTap={{ scale: 0.95 }}
+                        className="flex items-center gap-3 px-12 py-5 rounded-2xl bg-white/5 border border-white/20 text-white font-black text-lg hover:bg-white/10 hover:border-primary transition-all"
+                    >
+                        <Github className="w-6 h-6" />
+                        View All Projects on GitHub
+                        <ArrowRight className="w-5 h-5" />
+                    </motion.a>
+                </motion.div>
             </div>
         </section>
     );
@@ -162,8 +196,9 @@ const ProjectCard = ({ project, index }: { project: any, index: number }) => {
 
                 <div className="flex gap-4 pt-4">
                     <motion.a 
-                        href="#"
+                        href={project.demoLink}
                         target="_blank"
+                        rel="noopener noreferrer"
                         whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(0, 245, 255, 0.2)" }}
                         whileTap={{ scale: 0.95 }}
                         className="flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-black font-bold hover:bg-primary transition-colors"
@@ -171,8 +206,9 @@ const ProjectCard = ({ project, index }: { project: any, index: number }) => {
                         <ExternalLink className="w-4 h-4" /> Live Demo
                     </motion.a>
                     <motion.a 
-                        href="https://github.com/aviwatgure" // Corrected link
+                        href={project.repoLink}
                         target="_blank"
+                        rel="noopener noreferrer"
                         whileHover={{ scale: 1.05, border: "1px solid rgba(255, 255, 255, 0.4)" }}
                         whileTap={{ scale: 0.95 }}
                         className="flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 text-white font-bold hover:bg-white/20 transition-colors border border-white/10"

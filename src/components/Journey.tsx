@@ -46,11 +46,11 @@ const Journey = () => {
         {
             id: 4,
             year: "2025 - Present",
-            title: "Management Trainee",
+            title: "Power BI Developer & AI Engineer",
             company: "Valentiz Ventures Services Pvt. Ltd.",
             icon: <TrendingUp className="w-5 h-5" />,
-            description: "Driving strategic decision-making through Power BI dashboards and advanced data analytics. Bridging industrial operations with digital intelligence.",
-            metrics: ["Power BI", "Data Analytics", "Management"],
+            description: "Building end-to-end Power BI dashboards and AI-driven analytics solutions, bridging industrial operations with intelligent business intelligence.",
+            metrics: ["Power BI", "AI Engineering", "Data Analytics"],
             alignment: "right"
         },
         {
