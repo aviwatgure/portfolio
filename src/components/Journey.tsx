@@ -14,46 +14,6 @@ const Journey = () => {
 
     const timelineEvents = [
         {
-            id: 1,
-            year: "2020 - 2021",
-            title: "Assembly Operator",
-            company: "Force Motors",
-            icon: <Cog className="w-5 h-5" />,
-            description: "Handled engine assembly and quality control checks, maintaining production line efficiency.",
-            metrics: ["Precision", "Quality Control"],
-            alignment: "left"
-        },
-        {
-            id: 2,
-            year: "2021 - 2022",
-            title: "PSA Plant Operator",
-            company: "Dusters Total Solutions",
-            icon: <Briefcase className="w-5 h-5" />,
-            description: "Managed oxygen generation plant, monitored gas purity, and handled emergency maintenance.",
-            metrics: ["Operations Management", "Maintenance"],
-            alignment: "right"
-        },
-        {
-            id: 3,
-            year: "2022 - 2024",
-            title: "District Coordinator",
-            company: "Operations & Leadership",
-            icon: <Users className="w-5 h-5" />,
-            description: "Leading a 14-member team, focusing on data-driven operations and spearheading data analysis initiatives.",
-            metrics: ["Leadership", "Team Mgmt"],
-            alignment: "left"
-        },
-        {
-            id: 4,
-            year: "2025 - Present",
-            title: "Power BI Developer & AI Engineer",
-            company: "Valentiz Ventures Services Pvt. Ltd.",
-            icon: <TrendingUp className="w-5 h-5" />,
-            description: "Building end-to-end Power BI dashboards and AI-driven analytics solutions, bridging industrial operations with intelligent business intelligence.",
-            metrics: ["Power BI", "AI Engineering", "Data Analytics"],
-            alignment: "right"
-        },
-        {
             id: 5,
             year: "The Future",
             title: "AI Specialist",
@@ -62,6 +22,46 @@ const Journey = () => {
             description: "Dedicated to solving complex industry problems through Generative AI and intelligent automation.",
             metrics: ["Generative AI", "Innovation", "Research"],
             alignment: "center"
+        },
+        {
+            id: 1,
+            year: "2025 - Present",
+            title: "Power BI Developer & AI Engineer",
+            company: "Valentiz Ventures Services Pvt. Ltd.",
+            icon: <TrendingUp className="w-5 h-5" />,
+            description: "Building end-to-end Power BI dashboards and AI-driven analytics solutions, bridging industrial operations with intelligent business intelligence.",
+            metrics: ["Power BI", "AI Engineering", "Data Analytics"],
+            alignment: "left"
+        },
+        {
+            id: 2,
+            year: "2022 - 2024",
+            title: "District Coordinator",
+            company: "Operations & Leadership",
+            icon: <Users className="w-5 h-5" />,
+            description: "Leading a 14-member team, focusing on data-driven operations and spearheading data analysis initiatives.",
+            metrics: ["Leadership", "Team Mgmt"],
+            alignment: "right"
+        },
+        {
+            id: 3,
+            year: "2021 - 2022",
+            title: "PSA Plant Operator",
+            company: "Dusters Total Solutions",
+            icon: <Briefcase className="w-5 h-5" />,
+            description: "Managed oxygen generation plant, monitored gas purity, and handled emergency maintenance.",
+            metrics: ["Operations Management", "Maintenance"],
+            alignment: "left"
+        },
+        {
+            id: 4,
+            year: "2020 - 2021",
+            title: "Assembly Operator",
+            company: "Force Motors",
+            icon: <Cog className="w-5 h-5" />,
+            description: "Handled engine assembly and quality control checks, maintaining production line efficiency.",
+            metrics: ["Precision", "Quality Control"],
+            alignment: "right"
         }
     ];
 
@@ -88,19 +88,8 @@ const Journey = () => {
                         transition={{ delay: 0.1 }}
                         className="text-xl text-muted-foreground max-w-2xl mx-auto"
                     >
-                        A unique trajectory combining mechanical precision, operational leadership, and deep analytical expertise.
+                        I'm driven by curiosity, problem-solving, and the joy of building things. My greatest strength isn't just what I know today, but how quickly I can learn what I don't know, adapt, and turn that knowledge into meaningful results.
                     </motion.p>
-
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.2 }}
-                        className="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10"
-                    >
-                        <GraduationCap className="w-4 h-4 text-primary" />
-                        <span className="text-sm font-medium">B.E. Mechanical Engineering</span>
-                    </motion.div>
                 </div>
 
                 <div className="relative">

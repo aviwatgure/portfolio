@@ -1,91 +1,7 @@
 import React from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ChevronDown, Code2, Database, BrainCircuit, ArrowRight } from 'lucide-react';
-
-const GITHUB_AVATAR = 'https://github.com/aviwatgure.png';
-
-// ─── Skill Data ──────────────────────────────────────────────────────────────
-const floatingSkills = [
-    { name: "Power BI",       icon: "https://cdn.simpleicons.org/powerbi/F2C811",                                     color: "#F2C811", bg: "rgba(242,200,17,0.10)",  border: "rgba(242,200,17,0.30)",  duration: 28, delay: 0   },
-    { name: "Power Apps",     icon: "https://cdn.simpleicons.org/microsoftpowerapps/9B59B6",                          color: "#9B59B6", bg: "rgba(116,39,116,0.10)",  border: "rgba(155,89,182,0.30)", duration: 34, delay: 0.8 },
-    { name: "Power Automate", icon: "https://cdn.simpleicons.org/microsoftpowerautomate/4D8DFF",                      color: "#4D8DFF", bg: "rgba(0,102,255,0.10)",   border: "rgba(77,141,255,0.30)", duration: 30, delay: 1.5 },
-    { name: "Power Pages",    icon: "https://cdn.simpleicons.org/microsoftsharepoint/00B0F0",                         color: "#00B0F0", bg: "rgba(0,176,240,0.10)",   border: "rgba(0,176,240,0.30)", duration: 38, delay: 0.3 },
-    { name: "Copilot Studio", icon: "https://cdn.simpleicons.org/microsoftazure/258FFA",                              color: "#258FFA", bg: "rgba(37,143,250,0.10)",  border: "rgba(37,143,250,0.30)", duration: 29, delay: 2.1 },
-    { name: "Claude AI",      icon: "https://cdn.simpleicons.org/anthropic/CC785C",                                   color: "#CC785C", bg: "rgba(204,120,92,0.10)",  border: "rgba(204,120,92,0.30)", duration: 32, delay: 0.5 },
-    { name: "MCP",            icon: "https://cdn.simpleicons.org/openai/00F5FF",                                      color: "#00F5FF", bg: "rgba(0,245,255,0.10)",   border: "rgba(0,245,255,0.30)", duration: 25, delay: 1.2 },
-    { name: "Python",         icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", color: "#3776AB", bg: "rgba(55,118,171,0.10)",  border: "rgba(55,118,171,0.30)", duration: 36, delay: 0.7 },
-    { name: "LangChain",      icon: "https://cdn.simpleicons.org/langchain/1BCC6F",                                   color: "#1BCC6F", bg: "rgba(27,204,111,0.10)",  border: "rgba(27,204,111,0.30)", duration: 26, delay: 1.9 },
-    { name: "VS Code",        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg", color: "#007ACC", bg: "rgba(0,122,204,0.10)",   border: "rgba(0,122,204,0.30)", duration: 35, delay: 0.1 },
-    { name: "SQL",            icon: "https://cdn.simpleicons.org/mysql/F29111",                                       color: "#F29111", bg: "rgba(242,145,17,0.10)",  border: "rgba(242,145,17,0.30)", duration: 30, delay: 1.1 },
-    { name: "Tableau",        icon: "https://cdn.simpleicons.org/tableau/E97627",                                     color: "#E97627", bg: "rgba(233,118,39,0.10)",  border: "rgba(233,118,39,0.30)", duration: 40, delay: 0.4 },
-    { name: "Streamlit",      icon: "https://cdn.simpleicons.org/streamlit/FF4B4B",                                   color: "#FF4B4B", bg: "rgba(255,75,75,0.10)",   border: "rgba(255,75,75,0.30)", duration: 27, delay: 1.7 },
-    { name: "Scikit-Learn",   icon: "https://cdn.simpleicons.org/scikitlearn/F7931E",                                 color: "#F7931E", bg: "rgba(247,147,30,0.10)",  border: "rgba(247,147,30,0.30)", duration: 33, delay: 2.5 },
-];
-
-// ─── Seeded pseudo-random path generator ─────────────────────────────────────
-function seeded(seed: number) {
-    let s = seed;
-    return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
-}
-
-const PATHS = floatingSkills.map((_, i) => {
-    const rng = seeded(i * 137 + 42);
-    const W = 1000; // x spread (px from hero center) — wider
-    const H = 460;  // y spread — taller
-    // 6 random waypoints, then close back to first
-    const pts = Array.from({ length: 6 }, () => ({
-        x: (rng() - 0.5) * 2 * W,
-        y: (rng() - 0.5) * 2 * H,
-    }));
-    pts.push(pts[0]);
-    return { xs: pts.map(p => p.x), ys: pts.map(p => p.y) };
-});
-
-// ─── FloatingBadge ────────────────────────────────────────────────────────────
-type BadgeProps = { skill: typeof floatingSkills[0]; index: number };
-
-const FloatingBadge: React.FC<BadgeProps> = ({ skill, index }) => {
-    const path = PATHS[index];
-    return (
-        <motion.div
-            className="absolute top-1/2 left-1/2 hidden lg:flex items-center gap-2.5 px-3.5 py-2 rounded-2xl select-none pointer-events-none"
-            style={{
-                backgroundColor: skill.bg,
-                border: `1px solid ${skill.border}`,
-                backdropFilter: "blur(10px)",
-                boxShadow: `0 6px 24px ${skill.bg}`,
-                zIndex: 5,
-                willChange: "transform",
-            }}
-            initial={{ opacity: 0, scale: 0.3, x: path.xs[0], y: path.ys[0] }}
-            animate={{
-                opacity: 1,
-                scale: 1,
-                x: path.xs,
-                y: path.ys,
-            }}
-            transition={{
-                opacity: { delay: skill.delay, duration: 1 },
-                scale: { delay: skill.delay, duration: 1, type: 'spring', stiffness: 100 },
-                x: { delay: skill.delay, duration: skill.duration, repeat: Infinity, ease: 'linear' },
-                y: { delay: skill.delay, duration: skill.duration * 1.15, repeat: Infinity, ease: 'linear' },
-            }}
-        >
-            <img
-                src={skill.icon}
-                alt={skill.name}
-                width={22}
-                height={22}
-                className="rounded-sm flex-shrink-0"
-                style={{ filter: `drop-shadow(0 0 5px ${skill.color}88)` }}
-                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-            />
-            <span className="text-xs font-bold whitespace-nowrap" style={{ color: skill.color }}>
-                {skill.name}
-            </span>
-        </motion.div>
-    );
-};
+import avinashImg from '../../avinash.jpeg';
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 const Hero = () => {
@@ -95,11 +11,6 @@ const Hero = () => {
 
     return (
         <section className="relative h-screen flex flex-col justify-center overflow-hidden">
-
-            {/* Floating Skill Badges — random looping paths */}
-            {floatingSkills.map((skill, i) => (
-                <FloatingBadge key={skill.name} skill={skill} index={i} />
-            ))}
 
             {/* Main content */}
             <div className="container relative z-10 mx-auto px-6">
@@ -190,7 +101,7 @@ const Hero = () => {
                                 transition={{ duration: 1.2 }}
                                 className="relative z-20 w-full h-full rounded-3xl overflow-hidden border border-white/10 border-glow"
                             >
-                                <img src={GITHUB_AVATAR} alt="Avinash Watgure GitHub Avatar" className="w-full h-full object-cover object-top" />
+                                <img src={avinashImg} alt="Avinash Watgure" className="w-full h-full object-cover object-top" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19] via-transparent to-transparent opacity-60" />
                             </motion.div>
 
